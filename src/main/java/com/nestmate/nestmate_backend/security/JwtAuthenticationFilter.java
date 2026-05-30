@@ -33,13 +33,19 @@ public class JwtAuthenticationFilter
 
         String path = request.getRequestURI();
 
-        if (path.startsWith("/api/auth")) {
-            filterChain.doFilter(
-                    request,
-                    response
-            );
-            return;
-        }
+        if (path.startsWith("/api/auth")
+        || path.startsWith("/swagger-ui")
+        || path.startsWith("/v3/api-docs")
+        || path.equals("/swagger-ui.html")
+        || path.startsWith("/api/properties")
+        || path.startsWith("/api/flatmates")) {
+
+        filterChain.doFilter(
+                request,
+                response
+        );
+        return;
+    }
 
         if (header == null ||
                 !header.startsWith("Bearer ")) {
